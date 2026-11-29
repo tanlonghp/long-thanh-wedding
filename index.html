@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <!-- Khóa chế độ màu sáng để trình duyệt / chế độ tối (Dark Mode) không tự đảo màu thiệp -->
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light only" />
+  <meta name="theme-color" content="#FAF7F2" />
+
   <title>Thiệp Mời Đám Cưới - Tấn Long &amp; Thúy Thanh | 23.01.2027</title>
 
   <!-- Thẻ Meta Open Graph để chia sẻ đẹp mắt qua Zalo / Facebook -->
@@ -23,6 +28,7 @@
   <!-- Cấu hình font chữ, bảng màu be rất nhạt - đỏ đô đậm - xanh lá đậm & hiệu ứng chuyển động -->
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -134,21 +140,55 @@
     };
   </script>
 
-  <!-- Hiệu ứng rơi tự nhiên xuyên suốt toàn bộ thiệp (lá, bông tuyết, trái tim, ngôi sao) -->
+  <!-- Khóa tuyệt đối màu sắc khi trình duyệt bật chế độ tối + Hiệu ứng rơi tự nhiên -->
   <style>
+    :root,
+    html,
+    body {
+      color-scheme: light only !important;
+      forced-color-adjust: none !important;
+      -webkit-forced-color-adjust: none !important;
+      background-color: #FAF7F2 !important;
+      color: #1B4332 !important;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      color-scheme: light only !important;
+      forced-color-adjust: none !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root,
+      html,
+      body {
+        color-scheme: light only !important;
+        background-color: #FAF7F2 !important;
+        color: #1B4332 !important;
+      }
+
+      main,
+      footer,
+      #envelopeOverlay {
+        background-color: #FAF7F2 !important;
+      }
+    }
+
     @keyframes ambientFallA {
       0% {
         transform: translate3d(0, -10vh, 0) rotate(0deg);
         opacity: 0;
       }
       10% {
-        opacity: var(--item-opacity, 0.55);
+        opacity: var(--item-opacity, 0.35);
       }
       50% {
         transform: translate3d(var(--drift-x, 26px), 48vh, 0) rotate(165deg);
       }
       90% {
-        opacity: var(--item-opacity, 0.5);
+        opacity: var(--item-opacity, 0.32);
       }
       100% {
         transform: translate3d(calc(var(--drift-x, 26px) * -0.6), 110vh, 0) rotate(330deg);
@@ -162,13 +202,13 @@
         opacity: 0;
       }
       12% {
-        opacity: var(--item-opacity, 0.55);
+        opacity: var(--item-opacity, 0.35);
       }
       55% {
         transform: translate3d(calc(var(--drift-x, 28px) * -1), 54vh, 0) rotate(-175deg);
       }
       88% {
-        opacity: var(--item-opacity, 0.5);
+        opacity: var(--item-opacity, 0.32);
       }
       100% {
         transform: translate3d(calc(var(--drift-x, 28px) * 0.5), 110vh, 0) rotate(-350deg);
@@ -188,8 +228,7 @@
 <body class="bg-beige-light text-forest font-sans text-base antialiased overflow-x-hidden overflow-hidden selection:bg-burgundy selection:text-white">
 
   <!-- =========================================================
-       HIỆU ỨNG RƠI XUYÊN SUỐT TOÀN BỘ THIỆP CƯỚI
-       (Lá, bông tuyết, trái tim, ngôi sao rơi nhẹ nhàng)
+       HIỆU ỨNG RƠI XUYÊN SUỐT TOÀN BỘ THIỆP CƯỚI (MẬT ĐỘ NHẸ NHÀNG)
        ========================================================= -->
   <div id="fallingAmbientLayer" class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true"></div>
 
@@ -207,12 +246,11 @@
     <div class="pointer-events-none absolute inset-3.5 sm:inset-6 rounded-2xl border border-[#D8C3A5]/70"></div>
     <div class="pointer-events-none absolute inset-5 sm:inset-8 rounded-xl border border-dashed border-[#D8C3A5]/45"></div>
 
-    <!-- Cánh hoa sắc màu rơi nhẹ nhàng trên màn mở đầu -->
+    <!-- Vài cánh hoa sắc màu rơi nhẹ nhàng trên màn mở đầu -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <span class="absolute top-0 left-[12%] w-2.5 h-3.5 rounded-tl-full rounded-br-full bg-[#E07A5F]/55 animate-petal-slow"></span>
-      <span class="absolute top-0 left-[32%] w-2.5 h-2.5 rounded-full bg-[#F2CC8F]/75 animate-petal-mid [animation-delay:1.8s]"></span>
-      <span class="absolute top-0 left-[58%] w-2.5 h-3.5 rounded-tl-full rounded-br-full bg-[#81B29A]/60 animate-petal-slow [animation-delay:3.2s]"></span>
-      <span class="absolute top-0 left-[84%] w-2.5 h-3.5 rounded-tl-full rounded-br-full bg-[#E899A8]/65 animate-petal-fast [animation-delay:4.4s]"></span>
+      <span class="absolute top-0 left-[18%] w-2.5 h-3.5 rounded-tl-full rounded-br-full bg-[#E07A5F]/45 animate-petal-slow"></span>
+      <span class="absolute top-0 left-[55%] w-2.5 h-3.5 rounded-tl-full rounded-br-full bg-[#81B29A]/50 animate-petal-slow [animation-delay:3.2s]"></span>
+      <span class="absolute top-0 left-[82%] w-2.5 h-3.5 rounded-tl-full rounded-br-full bg-[#E899A8]/55 animate-petal-mid [animation-delay:5.2s]"></span>
     </div>
 
     <!-- PHẦN TRÊN: LỜI MỜI & TÊN KHÁCH MỜI VIẾT TAY (MÀU ĐỎ ĐÔ, TO RÕ) -->
@@ -237,7 +275,7 @@
         class="group relative w-[286px] sm:w-[356px] aspect-[340/230] focus:outline-none cursor-pointer select-none animate-envelope-float"
         style="perspective: 1100px;"
       >
-        <!-- CỤM HOA LÁ 2D ĐA SẮC ÔM GÓC TRÊN TRÁI (Không che mất dáng phong bì) -->
+        <!-- CỤM HOA LÁ 2D ĐA SẮC ÔM GÓC TRÊN TRÁI -->
         <svg
           id="envelopeFloralLeft"
           class="pointer-events-none absolute -top-10 -left-11 sm:-top-12 sm:-left-14 w-[108px] sm:w-[132px] h-auto z-40 transition-all duration-1000 ease-luxury"
@@ -245,7 +283,6 @@
           fill="none"
           aria-hidden="true"
         >
-          <!-- Cành & lá xanh 2D phẳng -->
           <path d="M88 120 C68 92 48 64 36 28" stroke="#4D7C5B" stroke-width="2.4" stroke-linecap="round" />
           <path d="M96 112 C76 106 48 108 24 126" stroke="#5E8F6B" stroke-width="2.2" stroke-linecap="round" />
           <path d="M80 96 C62 84 48 68 50 52 C66 56 78 72 80 96 Z" fill="#81B29A" />
@@ -253,7 +290,6 @@
           <path d="M74 114 C56 118 42 132 42 146 C58 144 70 132 74 114 Z" fill="#95C1A8" />
           <path d="M94 64 C98 44 110 30 124 28 C122 44 110 58 94 64 Z" fill="#689F7B" />
 
-          <!-- Nhành hoa oải hương tím pastel -->
           <path d="M56 100 C40 76 30 56 26 36" stroke="#6E8F78" stroke-width="1.8" stroke-linecap="round" />
           <circle cx="26" cy="34" r="4.5" fill="#B69CD4" />
           <circle cx="32" cy="43" r="4.2" fill="#C7B1E0" />
@@ -261,7 +297,6 @@
           <circle cx="36" cy="56" r="4.2" fill="#B69CD4" />
           <circle cx="29" cy="61" r="3.8" fill="#C7B1E0" />
 
-          <!-- Bông hoa hồng san hô lớn 2D -->
           <g transform="translate(76, 62)">
             <circle cx="0" cy="-16" r="11" fill="#E07A5F" />
             <circle cx="15" cy="-5" r="11" fill="#E88B72" />
@@ -274,7 +309,6 @@
             <circle cx="0" cy="3" r="1.8" fill="#C76348" />
           </g>
 
-          <!-- Bông hoa cúc vàng mù tạt tươi -->
           <g transform="translate(46, 108)">
             <ellipse cx="0" cy="-11" rx="5.5" ry="9" fill="#F2BE5C" />
             <ellipse cx="10" cy="-4" rx="5.5" ry="9" transform="rotate(72 10 -4)" fill="#F7CE76" />
@@ -284,7 +318,6 @@
             <circle cx="0" cy="0" r="6" fill="#D97254" />
           </g>
 
-          <!-- Bông hoa hồng phấn nhỏ -->
           <g transform="translate(114, 48)">
             <circle cx="0" cy="-8" r="6.5" fill="#EDA3B2" />
             <circle cx="8" cy="-2" r="6.5" fill="#F4BAC6" />
@@ -294,16 +327,15 @@
             <circle cx="0" cy="0" r="4.5" fill="#FFF3C4" />
           </g>
 
-          <!-- Chấm nụ hoa nhỏ tạo điểm nhấn vui tươi -->
           <circle cx="24" cy="96" r="3.2" fill="#E07A5F" />
           <circle cx="32" cy="128" r="2.8" fill="#82B6D9" />
           <circle cx="102" cy="30" r="3" fill="#F2BE5C" />
         </svg>
 
-        <!-- THÂN PHONG BÌ THƯ VINTAGE 2D CHUẨN DÁNG (GÓC MẢNH, NẾP GẤP RÕ NÉT) -->
+        <!-- THÂN PHONG BÌ THƯ VINTAGE 2D CHUẨN DÁNG -->
         <div class="relative w-full h-full rounded-[6px] bg-[#E7D7BE] shadow-[0_16px_34px_-10px_rgba(74,53,37,0.24)]">
 
-          <!-- Tấm thiệp Save The Date giấu kín bên trong, chỉ hiện & trượt lên khi mở nắp -->
+          <!-- Tấm thiệp Save The Date giấu kín bên trong -->
           <div
             id="envelopeInnerCard"
             class="absolute inset-x-3.5 sm:inset-x-4 top-4 bottom-3 z-10 opacity-0 rounded-md bg-[#FFFDF9] border border-[#D8C3A5] flex flex-col items-center justify-center px-4 text-center transition-all duration-1000 ease-luxury will-change-transform"
@@ -325,7 +357,7 @@
             </div>
           </div>
 
-          <!-- Mặt túi phong bì phía trước: Hai cánh bên & vạt đáy phân sắc rõ như phong bì thật -->
+          <!-- Mặt túi phong bì phía trước -->
           <svg
             class="pointer-events-none absolute inset-0 w-full h-full z-20 rounded-[6px] overflow-hidden"
             viewBox="0 0 340 230"
@@ -333,20 +365,11 @@
             fill="none"
             aria-hidden="true"
           >
-            <!-- Hai cánh gập bên trái & bên phải -->
             <polygon points="0,0 160,118 0,230" fill="#EFE0C6" stroke="#B89B74" stroke-width="1.3" stroke-linejoin="round" />
             <polygon points="340,0 180,118 340,230" fill="#EFE0C6" stroke="#B89B74" stroke-width="1.3" stroke-linejoin="round" />
-
-            <!-- Đổ bóng mảnh dưới mép gập đáy -->
             <path d="M4,230 L144,112 Q170,94 196,112 L336,230" stroke="#5C4026" stroke-opacity="0.1" stroke-width="4" stroke-linejoin="round" />
-
-            <!-- Vạt đáy gập lên -->
             <path d="M0,230 L144,115 Q170,97 196,115 L340,230 Z" fill="#F7EBDA" stroke="#B89B74" stroke-width="1.4" stroke-linejoin="round" />
-
-            <!-- Đường chỉ khâu thủ công vintage trên mặt túi -->
             <path d="M16,221 L150,122 Q170,108 190,122 L324,221" stroke="#C9AE8A" stroke-width="1.1" stroke-dasharray="4 4" stroke-linecap="round" />
-
-            <!-- Viền khung mảnh bao trọn thân phong bì -->
             <rect x="0.75" y="0.75" width="338.5" height="228.5" rx="5.5" fill="none" stroke="#B89B74" stroke-width="1.5" />
           </svg>
 
@@ -363,7 +386,6 @@
               fill="none"
               aria-hidden="true"
             >
-              <!-- Nắp tam giác giấy kem sáng nổi bật trên mặt phong bì -->
               <path
                 d="M1,6 Q1,1 6,1 L334,1 Q339,1 339,6 L339,8 L186,129 Q170,141 154,129 L1,8 Z"
                 fill="#FBF3E4"
@@ -371,7 +393,6 @@
                 stroke-width="1.6"
                 stroke-linejoin="round"
               />
-              <!-- Đường chỉ khâu vintage viền trong nắp tam giác -->
               <path
                 d="M16,10 L324,10 L182,120 Q170,129 158,120 Z"
                 stroke="#C9AE8A"
@@ -406,7 +427,6 @@
           fill="none"
           aria-hidden="true"
         >
-          <!-- Cành & lá xanh tươi 2D -->
           <path d="M72 60 C96 86 122 114 146 146" stroke="#4D7C5B" stroke-width="2.4" stroke-linecap="round" />
           <path d="M84 106 C108 92 134 74 156 50" stroke="#5E8F6B" stroke-width="2.2" stroke-linecap="round" />
           <path d="M104 92 C122 76 142 74 154 88 C138 98 118 100 104 92 Z" fill="#81B29A" />
@@ -414,7 +434,6 @@
           <path d="M126 70 C130 50 144 38 158 40 C154 56 142 68 126 70 Z" fill="#95C1A8" />
           <path d="M74 114 C56 120 44 134 46 148 C62 146 74 132 74 114 Z" fill="#689F7B" />
 
-          <!-- Bông hoa hồng đào lớn 2D -->
           <g transform="translate(106, 108)">
             <circle cx="0" cy="-16" r="11.5" fill="#F08FA2" />
             <circle cx="15" cy="-5" r="11.5" fill="#F6AAB9" />
@@ -427,7 +446,6 @@
             <circle cx="-1" cy="3" r="1.6" fill="#B9586C" />
           </g>
 
-          <!-- Bông hoa cam san hô -->
           <g transform="translate(136, 72)">
             <ellipse cx="0" cy="-11" rx="5.5" ry="9" fill="#E68263" />
             <ellipse cx="10" cy="-3" rx="5.5" ry="9" transform="rotate(72 10 -3)" fill="#EE997E" />
@@ -437,7 +455,6 @@
             <circle cx="0" cy="0" r="5.5" fill="#FFF3C4" />
           </g>
 
-          <!-- Bông hoa xanh dương pastel & hoa vàng nhỏ -->
           <g transform="translate(72, 134)">
             <circle cx="0" cy="-8" r="6" fill="#82B6D9" />
             <circle cx="7.5" cy="-2" r="6" fill="#9ECAE6" />
@@ -456,7 +473,6 @@
             <circle cx="0" cy="0" r="3.6" fill="#D96B52" />
           </g>
 
-          <!-- Chấm nụ hoa đa sắc -->
           <circle cx="158" cy="102" r="3.6" fill="#B69CD4" />
           <circle cx="164" cy="94" r="2.8" fill="#E07A5F" />
           <circle cx="52" cy="118" r="3.2" fill="#F2BE5C" />
@@ -483,16 +499,16 @@
   </div>
 
   <!-- =========================================================
-       THANH ĐIỀU HƯỚNG NỔI PHÍA DƯỚI (VIÊN THUỐC BO TRÒN KÍNH MỜ TRONG SUỐT)
+       THANH ĐIỀU HƯỚNG NỔI PHÍA TRÊN (VIÊN THUỐC BO TRÒN KÍNH MỜ TRONG SUỐT)
        ========================================================= -->
   <nav
     id="stickyNav"
     aria-label="Điều hướng nhanh"
-    class="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[94vw] translate-y-24 opacity-0 pointer-events-none transition-all duration-700 ease-luxury"
+    class="fixed top-3.5 sm:top-5 left-1/2 -translate-x-1/2 z-40 max-w-[94vw] -translate-y-24 opacity-0 pointer-events-none transition-all duration-700 ease-luxury"
   >
     <div
       id="stickyNavInner"
-      class="relative inline-flex items-center p-1.5 rounded-full bg-white/40 backdrop-blur-md border border-white/60 ring-1 ring-forest/10 shadow-[0_10px_32px_-10px_rgba(27,67,50,0.22)]"
+      class="relative inline-flex items-center p-1.5 rounded-full bg-white/45 backdrop-blur-md border border-white/65 ring-1 ring-forest/10 shadow-[0_10px_32px_-10px_rgba(27,67,50,0.22)]"
     >
       <!-- Khung tô đậm tự động trượt mượt theo mục khách đang xem -->
       <span
@@ -603,7 +619,7 @@
     <!-- =========================================================
          PHẦN 2: ĐỒNG HỒ ĐẾM NGƯỢC + HỌA TIẾT 2 NHẪN LỒNG NHAU
          ========================================================= -->
-    <section id="dem-nguoc" class="pt-16 pb-12 sm:pt-20 sm:pb-16 px-5 sm:px-6 overflow-hidden">
+    <section id="dem-nguoc" class="scroll-mt-24 pt-16 pb-12 sm:pt-20 sm:pb-16 px-5 sm:px-6 overflow-hidden">
       <div class="max-w-2xl mx-auto text-center">
         <!-- Họa tiết 2 chiếc nhẫn cưới lồng nhau 3D kèm trái tim tô đặc -->
         <div data-reveal="illustration" class="opacity-0 scale-75 -rotate-6 blur-[2px] transition-all duration-1800 ease-luxury flex justify-center mb-3">
@@ -671,7 +687,7 @@
         </div>
         <div data-reveal="line" data-delay="260" class="mx-auto mt-3.5 h-px w-24 bg-gradient-to-r from-transparent via-burgundy/45 to-transparent scale-x-0 opacity-0 transition-all duration-1600 ease-luxury"></div>
 
-        <!-- Đồng hồ đếm ngược thoáng sạch, không đóng hộp -->
+        <!-- Đồng hồ đếm ngược thoáng sạch -->
         <div id="countdownGrid" class="mt-8 grid grid-cols-4 divide-x divide-forest-line max-w-md mx-auto">
           <div data-reveal="card" data-delay="0" class="opacity-0 translate-y-10 scale-95 transition-all duration-1500 ease-luxury py-2 px-1">
             <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-semibold text-forest-dark tabular-nums leading-none">00</span>
@@ -804,7 +820,6 @@
          ========================================================= -->
     <section id="bo-ba-anh" class="py-8 sm:py-14 px-3 sm:px-6 overflow-hidden">
       <div class="max-w-3xl mx-auto">
-        <!-- Bố cục 3 ảnh ngang: Ảnh giữa lớn & cao hơn, 2 ảnh hai bên cân đối song song trên mọi màn hình -->
         <div id="coupleTriptych" class="grid grid-cols-[1fr_1.45fr_1fr] items-center gap-2 sm:gap-4 md:gap-5">
 
           <!-- ẢNH TRÁI: Tự động nạp images/bo-3-trai.jpg -->
@@ -856,7 +871,7 @@
     <!-- =========================================================
          PHẦN 4: HÔN LỄ TẠI TƯ GIA, TIỆC CƯỚI & ĐỊA ĐIỂM (LIỀN MẠCH)
          ========================================================= -->
-    <section id="lich-trinh" class="scroll-mt-16 py-12 sm:py-20 px-5 sm:px-6 overflow-hidden">
+    <section id="lich-trinh" class="scroll-mt-24 py-12 sm:py-20 px-5 sm:px-6 overflow-hidden">
       <div class="max-w-3xl mx-auto space-y-14 sm:space-y-16 text-center">
 
         <!-- Thông Báo Hôn Lễ Tại Tư Gia -->
@@ -921,7 +936,7 @@
             </svg>
           </div>
 
-          <!-- Trân trọng kính mời Quý khách (Màu đỏ đô, chữ Trân trọng kính mời to rõ) -->
+          <!-- Trân trọng kính mời Quý khách -->
           <div data-reveal="text" data-delay="140" class="opacity-0 translate-y-10 blur-md transition-all duration-1600 ease-luxury">
             <p class="font-serif text-lg sm:text-2xl uppercase tracking-[0.18em] text-burgundy font-bold js-invite-prefix">
               Trân trọng kính mời
@@ -966,7 +981,6 @@
 
           <!-- Ô LỊCH THÁNG 1 NĂM 2027 ĐÁNH DẤU TRÁI TIM NGÀY 23 -->
           <div data-reveal="card" data-delay="480" class="opacity-0 translate-y-10 scale-95 transition-all duration-1800 ease-luxury mt-8 sm:mt-10 max-w-sm mx-auto px-2 sm:px-4">
-            <!-- Dòng tiêu đề Tháng 1 - 2027 kiểu thanh lịch -->
             <div class="flex items-baseline justify-between px-1 pb-2">
               <span class="font-serif text-sm sm:text-base tracking-[0.22em] text-forest-muted font-medium">2027</span>
               <div class="inline-flex items-baseline gap-2.5 text-burgundy">
@@ -975,7 +989,6 @@
               </div>
             </div>
 
-            <!-- Hàng thứ trong tuần -->
             <div class="grid grid-cols-7 text-center text-xs sm:text-sm font-bold tracking-wider text-forest-dark pb-2 border-b border-forest/35">
               <span>T2</span>
               <span>T3</span>
@@ -986,13 +999,11 @@
               <span>CN</span>
             </div>
 
-            <!-- Lưới các ngày tháng 1/2027 (Ngày 01/01/2027 là Thứ Sáu - T6; Ngày 23 là Thứ Bảy - T7) -->
             <div class="grid grid-cols-7 auto-rows-[36px] sm:auto-rows-[40px] items-center gap-y-1.5 sm:gap-y-2 text-center text-sm sm:text-base font-medium text-forest-dark pt-2.5 tabular-nums">
               <span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span>
               <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
               <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span>
               <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
-              <!-- Ngày 23 được đánh dấu bằng trái tim nổi bật -->
               <span class="relative flex items-center justify-center h-full">
                 <svg class="pointer-events-none absolute w-9 h-9 sm:w-10 sm:h-10 text-burgundy drop-shadow-sm animate-float-slow" viewBox="0 0 36 34" fill="currentColor" aria-hidden="true">
                   <path d="M18 31.8C17.1 31.1 3.6 22.3 3.1 12.2C2.7 6.2 7.4 2.7 11.9 3.4C15.1 3.9 17 6.2 18 8.6C19 6.2 20.9 3.9 24.1 3.4C28.6 2.7 33.3 6.2 32.9 12.2C32.4 22.3 18.9 31.1 18 31.8Z" />
@@ -1006,7 +1017,7 @@
         </div>
 
         <!-- MỤC ĐỊA ĐIỂM: Trung tâm tiệc cưới + Gold Palace xuống hàng to rõ + Nút chỉ đường Google Maps -->
-        <div id="dia-diem" class="scroll-mt-20 pt-8 sm:pt-10 border-t border-forest-line max-w-xl mx-auto text-center">
+        <div id="dia-diem" class="scroll-mt-24 pt-8 sm:pt-10 border-t border-forest-line max-w-xl mx-auto text-center">
           <h3 data-reveal="text" class="opacity-0 translate-y-10 blur-md transition-all duration-1600 ease-luxury font-heading font-normal text-4xl sm:text-5xl text-burgundy leading-[1.35] py-1">
             Địa Điểm
           </h3>
@@ -1049,7 +1060,7 @@
     <!-- =========================================================
          PHẦN 5: ALBUM ẢNH CƯỚI (5 ẢNH NỔI BẬT + NÚT XEM TRỌN BỘ 50 ẢNH)
          ========================================================= -->
-    <section id="album" class="scroll-mt-16 py-12 sm:py-20 px-4 sm:px-6 overflow-hidden">
+    <section id="album" class="scroll-mt-24 py-12 sm:py-20 px-4 sm:px-6 overflow-hidden">
       <div class="max-w-5xl mx-auto">
         <div class="text-center mb-10 sm:mb-12">
           <!-- Họa tiết vẽ tay: Bó hoa hồng cưới cột nơ -->
@@ -1108,7 +1119,7 @@
     <!-- =========================================================
          PHẦN 6: XÁC NHẬN THAM DỰ (RSVP) & SỔ LỜI CHÚC
          ========================================================= -->
-    <section id="rsvp" class="scroll-mt-16 py-12 sm:py-20 px-4 sm:px-6 overflow-hidden">
+    <section id="rsvp" class="scroll-mt-24 py-12 sm:py-20 px-4 sm:px-6 overflow-hidden">
       <div class="max-w-3xl mx-auto">
         <div class="text-center mb-9 sm:mb-11">
           <!-- Họa tiết vẽ tay: 2 ly champagne chạm chúc mừng -->
@@ -1136,9 +1147,9 @@
           <div data-reveal="line" data-delay="220" class="mx-auto mt-3.5 h-px w-24 bg-gradient-to-r from-transparent via-burgundy/45 to-transparent scale-x-0 opacity-0 transition-all duration-1600 ease-luxury"></div>
         </div>
 
-        <!-- Khung nền xanh nhạt (#f2faf5) kèm viền xanh mint nhẹ nhàng, bố cục trải rộng theo chiều ngang -->
+        <!-- Khung nền xanh nhạt (#f2faf5) kèm viền xanh mint nhẹ nhàng -->
         <div data-reveal="card" class="opacity-0 translate-y-10 scale-95 transition-all duration-1600 ease-luxury rounded-3xl bg-[#f2faf5] border border-mint-border/90 shadow-sm shadow-forest/5 p-6 sm:p-10 space-y-10">
-          <!-- Form RSVP trải rộng toàn bề ngang -->
+          <!-- Form RSVP -->
           <form id="rsvpForm" class="w-full space-y-5">
             <div>
               <label for="rsvpName" class="block text-sm font-medium text-forest-dark mb-2">
@@ -1198,7 +1209,7 @@
             </button>
           </form>
 
-          <!-- Sổ Lời Chúc đặt riêng bên dưới, trải rộng toàn bề ngang -->
+          <!-- Sổ Lời Chúc -->
           <div class="w-full pt-8 border-t border-mint-border/80">
             <div class="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-mint-border/80">
               <h3 class="font-serif text-xl sm:text-2xl font-semibold text-burgundy">Sổ Lời Chúc</h3>
@@ -1218,7 +1229,6 @@
        PHẦN 7: HỘP MỪNG CƯỚI (2 PHONG BÌ LÌ XÌ ĐỎ VINTAGE DỄ THƯƠNG) & LỜI CẢM ƠN
        ========================================================= -->
   <footer class="bg-beige-light pt-10 sm:pt-14 pb-0 overflow-hidden">
-    <!-- Khu vực Hộp Mừng Cưới: 2 phong bì lì xì đỏ vintage dễ thương -->
     <div class="max-w-2xl mx-auto px-5 sm:px-6 pb-14 sm:pb-20 text-center">
       <div id="hop-mung-cuoi" data-reveal="card" class="scroll-mt-24 opacity-0 translate-y-10 scale-95 transition-all duration-1600 ease-luxury flex flex-col items-center">
         <h2 class="font-heading font-normal text-4xl sm:text-5xl text-burgundy leading-[1.35] mb-2">
@@ -1226,7 +1236,7 @@
         </h2>
         <div class="mx-auto mb-6 h-px w-20 bg-gradient-to-r from-transparent via-burgundy/45 to-transparent"></div>
 
-        <!-- Minh họa 2 phong bì lì xì đỏ vintage dễ thương (bấm vào để mở QR) -->
+        <!-- Minh họa 2 phong bì lì xì đỏ vintage dễ thương -->
         <button
           type="button"
           onclick="openGiftModal()"
@@ -1239,7 +1249,6 @@
             fill="none"
             aria-hidden="true"
           >
-            <!-- Hào quang giấy kem ấm & cánh hoa nhỏ trang trí xung quanh -->
             <circle cx="140" cy="112" r="82" fill="#F2E7D8" fill-opacity="0.7" />
             <g fill="#D8A75A" opacity="0.85">
               <path d="M40 52 L42.5 45 L45 52 L52 54.5 L45 57 L42.5 64 L40 57 L33 54.5 Z" />
@@ -1247,7 +1256,6 @@
               <circle cx="54" cy="166" r="3" />
               <circle cx="234" cy="156" r="3.2" />
             </g>
-            <!-- Hoa mai nhỏ vintage 5 cánh -->
             <g transform="translate(226, 78)" fill="#E6B86A">
               <circle cx="0" cy="-5" r="3.5" />
               <circle cx="4.8" cy="-1.5" r="3.5" />
@@ -1265,7 +1273,7 @@
               <circle cx="0" cy="0" r="2" fill="#FBF2DF" />
             </g>
 
-            <!-- PHONG BÌ LÌ XÌ 1 (BÊN TRÁI - ĐỎ ĐÔ VINTAGE NGHIÊNG DỄ THƯƠNG) -->
+            <!-- PHONG BÌ LÌ XÌ 1 -->
             <g transform="translate(106, 114) rotate(-13)" class="transition-transform duration-700 ease-luxury">
               <rect x="-46" y="-66" width="92" height="132" rx="11" fill="#A6262E" stroke="#6E141C" stroke-width="2" />
               <rect x="-39" y="-59" width="78" height="118" rx="7" fill="none" stroke="#F1D398" stroke-width="1.2" stroke-dasharray="3.5 3" opacity="0.85" />
@@ -1281,7 +1289,7 @@
               <path d="M-5 44 C-2 38 2 38 5 44" stroke="#F1D398" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
             </g>
 
-            <!-- PHONG BÌ LÌ XÌ 2 (BÊN PHẢI - ĐỎ SON VINTAGE NỔI PHÍA TRƯỚC) -->
+            <!-- PHONG BÌ LÌ XÌ 2 -->
             <g transform="translate(172, 118) rotate(11)" class="transition-transform duration-700 ease-luxury">
               <rect x="-48" y="-64" width="92" height="132" rx="11" fill="#5C1119" fill-opacity="0.18" />
               <rect x="-46" y="-66" width="92" height="132" rx="11" fill="#C63532" stroke="#7A1C24" stroke-width="2" />
@@ -1303,7 +1311,7 @@
           </svg>
         </button>
 
-        <!-- Nút bấm GỬI MỪNG CƯỚI bên dưới 2 phong bì lì xì -->
+        <!-- Nút bấm GỬI MỪNG CƯỚI -->
         <button
           type="button"
           onclick="openGiftModal()"
@@ -1332,12 +1340,11 @@
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1E15]/92 via-[#0E261B]/45 via-50% to-transparent"></div>
 
       <!-- Nội dung Thank you! lồng trực tiếp trên bức ảnh -->
-      <div class="relative z-10 max-w-2xl mx-auto px-6 sm:px-10 pt-32 pb-24 sm:pb-28 text-center text-white">
+      <div class="relative z-10 max-w-2xl mx-auto px-6 sm:px-10 pt-32 pb-16 sm:pb-20 text-center text-white">
         <p data-reveal="text" data-delay="220" class="opacity-0 translate-y-8 blur-sm transition-all duration-1600 ease-luxury font-script font-normal text-5xl sm:text-6xl text-white drop-shadow-md leading-[1.2]">
           Thank you!
         </p>
 
-        <!-- Họa tiết lượn sóng mềm mại kèm trái tim tô đặc đồng màu -->
         <div data-reveal="line" data-delay="300" class="my-4 flex justify-center scale-x-0 opacity-0 transition-all duration-1600 ease-luxury text-white/85">
           <svg class="w-28 h-4" viewBox="0 0 120 16" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
             <path d="M6 8C22 2 38 14 54 8" stroke-width="1.1" opacity="0.75" />
@@ -1561,7 +1568,7 @@
   <!-- =========================================================
        TOAST THÔNG BÁO "ĐÃ SAO CHÉP"
        ========================================================= -->
-  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+  <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
     <div class="px-5 py-2.5 rounded-full bg-forest-dark text-white text-sm font-medium shadow-xl flex items-center gap-2 whitespace-nowrap">
       <span class="w-2 h-2 rounded-full bg-emerald-200"></span>
       <span id="toastText">Đã sao chép</span>
@@ -1577,26 +1584,23 @@
     onclick="toggleMusic()"
     aria-label="Bật hoặc tắt nhạc nền"
     title="Bật / Tắt nhạc nền"
-    class="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 w-12 h-12 sm:w-14 sm:h-14 p-3 rounded-full bg-white/40 backdrop-blur-md border border-white/60 ring-1 ring-forest/10 text-forest-dark shadow-[0_8px_28px_-8px_rgba(27,67,50,0.2)] flex items-center justify-center hover:bg-white/60 active:scale-95 transition-all duration-300"
+    class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 w-12 h-12 sm:w-14 sm:h-14 p-3 rounded-full bg-white/45 backdrop-blur-md border border-white/65 ring-1 ring-forest/10 text-forest-dark shadow-[0_8px_28px_-8px_rgba(27,67,50,0.2)] flex items-center justify-center hover:bg-white/65 active:scale-95 transition-all duration-300"
   >
-    <!-- Vòng xoay mảnh hiển thị khi đang phát nhạc -->
     <span
       id="musicActiveRing"
       aria-hidden="true"
       class="pointer-events-none absolute inset-1 rounded-full border border-dashed border-forest/45 opacity-0 transition-opacity duration-500"
     ></span>
-    <!-- Icon nốt nhạc dễ nhận diện -->
     <svg id="musicDiscIcon" class="relative z-10 w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M9 18V6l11-2v12" />
       <circle cx="6.5" cy="18" r="2.5" fill="currentColor" stroke="none" />
       <circle cx="17.5" cy="16" r="2.5" fill="currentColor" stroke="none" />
     </svg>
-    <!-- Gạch chéo khi đang tắt nhạc -->
     <span id="musicMuteSlash" class="pointer-events-none absolute z-20 w-7 sm:w-8 h-[1.8px] bg-forest-dark/80 rotate-45 rounded-full transition-opacity duration-300"></span>
   </button>
 
   <!-- Thẻ Audio (tự động dùng khi bạn điền file MP3 vào WEDDING_CONFIG.musicUrl) -->
-  <audio id="bgAudio" loop preload="none"></audio>
+  <audio id="bgAudio" loop preload="auto"></audio>
 
   <!-- =========================================================
        JAVASCRIPT THUẦN: NẠP ẢNH THÔNG MINH TỪ THƯ MỤC images/,
@@ -1639,32 +1643,23 @@
 
     /* =====================================================================
        KHU VỰC CẤU HÌNH TRUNG TÂM - ĐÃ TRỎ SẴN TOÀN BỘ SANG THƯ MỤC images/
-       (Chỉ cần đặt đúng tên file vào thư mục images/ cạnh index.html là chạy ngay)
        ===================================================================== */
     const WEDDING_CONFIG = {
-      // Thời điểm tổ chức: 11:00 ngày 23/01/2027 (giờ Việt Nam GMT+7)
       weddingDateISO: '2027-01-23T11:00:00+07:00',
-
-      // Số lượng ảnh hiển thị nổi bật ngay trên trang thiệp
       previewAlbumCount: 5,
 
-      // Toàn bộ ảnh chính đã trỏ sẵn sang thư mục images/
-      // (Hệ thống tự nhận cả đuôi .jpg, .JPG, .jpeg, .png nếu máy bạn lưu khác đuôi)
       images: {
-        hero: 'images/anh-bia.jpg',             // Ảnh bìa đầu tiên
-        groom: 'images/chu-re.jpg',             // Ảnh chân dung chú rể
-        bride: 'images/co-dau.jpg',             // Ảnh chân dung cô dâu
-        triptychLeft: 'images/bo-3-trai.jpg',   // Bộ 3 ảnh - Trái
-        triptychCenter: 'images/bo-3-giua.jpg', // Bộ 3 ảnh - Giữa lớn
-        triptychRight: 'images/bo-3-phai.jpg',  // Bộ 3 ảnh - Phải
-        thankYouBg: 'images/anh-cam-on.jpg',    // Ảnh nền mục Thank you!
+        hero: 'images/anh-bia.jpg',
+        groom: 'images/chu-re.jpg',
+        bride: 'images/co-dau.jpg',
+        triptychLeft: 'images/bo-3-trai.jpg',
+        triptychCenter: 'images/bo-3-giua.jpg',
+        triptychRight: 'images/bo-3-phai.jpg',
+        thankYouBg: 'images/anh-cam-on.jpg',
       },
 
-      // Danh sách 50 ảnh cưới trong thư mục images/
-      // Tự động nhận cả tên dạng album-01.jpg ... album-50.jpg VÀ album (1).jpg ... album (50).jpg
       gallery: Array.from({ length: 50 }, (_, idx) => `images/album-${String(idx + 1).padStart(2, '0')}.jpg`),
 
-      // Thông tin ngân hàng & mã QR mừng cưới
       bankInfo: {
         groom: {
           bankName: 'Vietcombank',
@@ -1681,14 +1676,14 @@
       },
 
       // Đường dẫn nhạc nền MP3 của bạn (để trống '' để nghe giai điệu piano cưới êm dịu tích hợp sẵn)
-      musicUrl: 'music/nhac-cuoi.mp3', // -> VD: 'music/nhac-cuoi.mp3'
+      musicUrl: '', // -> VD: 'music/nhac-cuoi.mp3'
 
       // Đường dẫn Google Apps Script Web App để lưu RSVP & Lời chúc vào Google Sheets
-      googleScriptUrl: '', // -> Dán URL dạng 'https://script.google.com/macros/s/.../exec'
+      googleScriptUrl: '',
     };
 
     /* =====================================================================
-       BỘ NẠP ẢNH THÔNG MINH (TỰ THỬ .jpg / .JPG / .jpeg / .png RỒI MỚI DỰ PHÒNG)
+       BỘ NẠP ẢNH THÔNG MINH
        ===================================================================== */
     const resolvedAlbumUrls = {};
 
@@ -1764,7 +1759,7 @@
     }
 
     /* =====================================================================
-       0A. HIỆU ỨNG RƠI XUYÊN SUỐT TOÀN BỘ THIỆP (LÁ, BÔNG TUYẾT, TRÁI TIM, NGÔI SAO)
+       0A. HIỆU ỨNG RƠI XUYÊN SUỐT TOÀN BỘ THIỆP (GIẢM MẬT ĐỘ THOÁNG MẮT)
        ===================================================================== */
     function initFallingDecor() {
       const layer = document.getElementById('fallingAmbientLayer');
@@ -1777,27 +1772,16 @@
         star: '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 2.5l2.1 6.7 6.9 2.8-6.9 2.8-2.1 6.7-2.1-6.7-6.9-2.8 6.9-2.8L12 2.5z"/></svg>',
       };
 
+      // Mật độ thưa nhẹ (8 icon rải đều theo chiều ngang)
       const items = [
-        { type: 'leaf', left: 4, size: 16, dur: 17, delay: -2, drift: 28, opacity: 0.36, color: '#2D6A4F' },
-        { type: 'snowflake', left: 10, size: 15, dur: 20, delay: -11, drift: -24, opacity: 0.42, color: '#74A58E' },
-        { type: 'heart', left: 16, size: 12, dur: 16, delay: -6, drift: 22, opacity: 0.34, color: '#40916C' },
-        { type: 'star', left: 22, size: 14, dur: 19, delay: -14, drift: -20, opacity: 0.4, color: '#B5945B' },
-        { type: 'leaf', left: 28, size: 18, dur: 22, delay: -4, drift: 32, opacity: 0.32, color: '#1B4332' },
-        { type: 'snowflake', left: 34, size: 13, dur: 18, delay: -9, drift: -26, opacity: 0.4, color: '#8BB8A2' },
-        { type: 'star', left: 40, size: 11, dur: 15, delay: -1, drift: 20, opacity: 0.38, color: '#C1A168' },
-        { type: 'heart', left: 46, size: 13, dur: 21, delay: -13, drift: -24, opacity: 0.32, color: '#52B788' },
-        { type: 'leaf', left: 52, size: 15, dur: 17, delay: -7, drift: 26, opacity: 0.36, color: '#2D6A4F' },
-        { type: 'snowflake', left: 58, size: 16, dur: 23, delay: -16, drift: -30, opacity: 0.42, color: '#6F9F88' },
-        { type: 'heart', left: 64, size: 11, dur: 16, delay: -3, drift: 24, opacity: 0.35, color: '#2D6A4F' },
-        { type: 'star', left: 70, size: 15, dur: 20, delay: -12, drift: -22, opacity: 0.4, color: '#B5945B' },
-        { type: 'leaf', left: 76, size: 17, dur: 19, delay: -5, drift: 30, opacity: 0.34, color: '#1B4332' },
-        { type: 'snowflake', left: 82, size: 14, dur: 21, delay: -15, drift: -26, opacity: 0.42, color: '#74A58E' },
-        { type: 'heart', left: 88, size: 12, dur: 17, delay: -8, drift: 22, opacity: 0.34, color: '#40916C' },
-        { type: 'star', left: 94, size: 13, dur: 18, delay: -10, drift: -20, opacity: 0.4, color: '#C1A168' },
-        { type: 'leaf', left: 19, size: 13, dur: 24, delay: -18, drift: 25, opacity: 0.28, color: '#52796F' },
-        { type: 'snowflake', left: 49, size: 12, dur: 22, delay: -19, drift: -18, opacity: 0.36, color: '#8BB8A2' },
-        { type: 'star', left: 67, size: 12, dur: 16, delay: -14, drift: 20, opacity: 0.35, color: '#B5945B' },
-        { type: 'heart', left: 85, size: 10, dur: 20, delay: -4, drift: -22, opacity: 0.32, color: '#2D6A4F' },
+        { type: 'leaf', left: 9, size: 15, dur: 22, delay: -3, drift: 24, opacity: 0.3, color: '#2D6A4F' },
+        { type: 'snowflake', left: 22, size: 14, dur: 25, delay: -12, drift: -22, opacity: 0.34, color: '#74A58E' },
+        { type: 'heart', left: 36, size: 11, dur: 21, delay: -7, drift: 20, opacity: 0.28, color: '#40916C' },
+        { type: 'star', left: 50, size: 13, dur: 24, delay: -16, drift: -18, opacity: 0.32, color: '#B5945B' },
+        { type: 'leaf', left: 63, size: 16, dur: 23, delay: -5, drift: 26, opacity: 0.28, color: '#1B4332' },
+        { type: 'snowflake', left: 76, size: 14, dur: 26, delay: -18, drift: -24, opacity: 0.32, color: '#8BB8A2' },
+        { type: 'heart', left: 86, size: 11, dur: 22, delay: -10, drift: 20, opacity: 0.28, color: '#52B788' },
+        { type: 'star', left: 93, size: 12, dur: 24, delay: -14, drift: -20, opacity: 0.32, color: '#C1A168' },
       ];
 
       const frag = document.createDocumentFragment();
@@ -1873,14 +1857,13 @@
       if (isAutoScrolling) return;
       isAutoScrolling = true;
 
-      // Tạm tắt scroll-behavior: smooth để cuộn từng khung hình 60-120fps không bị giật
       document.documentElement.style.scrollBehavior = 'auto';
       autoScrollCurrentY = window.scrollY || window.pageYOffset || 0;
       autoScrollStartTime = performance.now();
       autoScrollLastTime = autoScrollStartTime;
 
-      const targetSpeedPxPerSec = 115; // Tốc độ lướt êm mắt ngắm thiệp
-      const rampUpMs = 750;            // Tăng tốc êm dịu trong 0.75 giây đầu
+      const targetSpeedPxPerSec = 115;
+      const rampUpMs = 750;
 
       const step = (now) => {
         if (!isAutoScrolling) return;
@@ -1926,19 +1909,16 @@
 
       if (!overlay) return;
 
-      // Dừng bồng bềnh và tự bật nhạc nền dịu nhẹ ngay từ thao tác chạm của khách
       if (trigger) trigger.classList.remove('animate-envelope-float');
       if (!isMusicPlaying) {
         startMusic().catch(() => {});
       }
 
-      // Nhịp 1: Bung sáng tem trái tim
       if (seal) {
         seal.style.transform = 'translate(-50%, -50%) scale(1.28) rotate(12deg)';
         seal.style.opacity = '0';
       }
 
-      // Nhịp 2: Lật nắp phong bì 2D & khẽ nghiêng hai cụm hoa sắc màu sang hai bên
       setTimeout(() => {
         if (flap) {
           flap.style.transform = 'rotateX(-178deg)';
@@ -1957,7 +1937,6 @@
         }
       }, 220);
 
-      // Nhịp 3: Tấm thiệp Save The Date trượt êm lên khỏi phong bì
       setTimeout(() => {
         if (innerCard) {
           innerCard.style.zIndex = '35';
@@ -1974,7 +1953,6 @@
         }
       }, 680);
 
-      // Nhịp 4: Toàn bộ bì thiệp mờ dần & phóng nhẹ để lộ ảnh bìa
       setTimeout(() => {
         if (stage) {
           stage.style.transform = 'scale(1.12)';
@@ -1986,7 +1964,6 @@
         window.scrollTo(0, 0);
       }, 1350);
 
-      // Nhịp 5: Ẩn hẳn màn hình bì thiệp & kích hoạt tự động lướt sau khi ngắm ảnh bìa
       setTimeout(() => {
         overlay.classList.add('hidden');
         autoScrollListenersTimer = setTimeout(attachAutoScrollStopListeners, 250);
@@ -2029,6 +2006,13 @@
         if (bHolder) bHolder.textContent = b.accountHolder;
         attachSmartImage(document.getElementById('brideQrImg'), buildLocalCandidates(b.qrImage, FALLBACK_IMAGES.brideQr), FALLBACK_IMAGES.brideQr);
       }
+
+      // Nạp sẵn đường dẫn file MP3 vào thẻ audio nếu đã cấu hình musicUrl
+      const audioEl = document.getElementById('bgAudio');
+      if (WEDDING_CONFIG.musicUrl && audioEl) {
+        audioEl.src = WEDDING_CONFIG.musicUrl;
+        audioEl.load();
+      }
     }
 
     /* =====================================================================
@@ -2049,7 +2033,6 @@
         el.textContent = invitePrefix;
       });
 
-      // Tự động điền tên vào Form RSVP chỉ khi URL có tham số ?khach=
       const rsvpNameInput = document.getElementById('rsvpName');
       if (rsvpNameInput && rawGuest && rawGuest.trim()) {
         rsvpNameInput.value = rawGuest.trim();
@@ -2093,7 +2076,7 @@
     }
 
     /* =====================================================================
-       4. HIỆU ỨNG CUỘN TRANG (SCROLL REVEAL, ZOOM 2 ẢNH, BỘ 3 ẢNH, STICKY NAV)
+       4. HIỆU ỨNG CUỘN TRANG (SCROLL REVEAL, ZOOM 2 ẢNH, BỘ 3 ẢNH, STICKY NAV TRÊN)
        ===================================================================== */
     function revealElement(el) {
       const type = el.dataset.reveal;
@@ -2135,7 +2118,6 @@
     let photoRevealObserver = null;
 
     function initScrollEffects() {
-      // 4A. Quan sát phần tử chữ & khung xuất hiện mượt mà khi cuộn
       if ('IntersectionObserver' in window) {
         globalRevealObserver = new IntersectionObserver(
           (entries, obs) => {
@@ -2149,7 +2131,6 @@
           { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
         );
 
-        // Observer riêng cho hình ảnh: xuất hiện muộn và chậm rãi hơn khi khách cuộn sâu tới
         photoRevealObserver = new IntersectionObserver(
           (entries, obs) => {
             entries.forEach((entry) => {
@@ -2170,7 +2151,6 @@
           }
         });
 
-        // 4B. Hiệu ứng zoom muộn & chậm hơn cho ảnh chân dung Chú rể & Cô dâu khi lướt tới
         const zoomObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
@@ -2193,7 +2173,6 @@
         );
         document.querySelectorAll('.couple-zoom-trigger').forEach((el) => zoomObserver.observe(el));
 
-        // 4C. Hiệu ứng bung cánh 2 nhịp muộn & chậm hơn cho Bộ 3 ảnh nghệ thuật
         const triptychEl = document.getElementById('coupleTriptych');
         if (triptychEl) {
           const triptychObserver = new IntersectionObserver(
@@ -2248,7 +2227,7 @@
         document.querySelectorAll('[data-reveal]').forEach(revealElement);
       }
 
-      // 4D. Thanh điều hướng nổi phía dưới (kèm khung tô đậm lướt theo phần đang xem) + Parallax nhẹ cho ảnh bìa
+      // Thanh điều hướng nổi phía trên trượt từ trên xuống khi cuộn qua ảnh bìa + Parallax nhẹ cho ảnh bìa
       const stickyNav = document.getElementById('stickyNav');
       const heroWrap = document.getElementById('heroParallaxWrap');
       let scrollTicking = false;
@@ -2264,10 +2243,10 @@
 
             if (stickyNav) {
               if (y > threshold) {
-                stickyNav.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+                stickyNav.classList.remove('-translate-y-24', 'opacity-0', 'pointer-events-none');
                 stickyNav.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
               } else {
-                stickyNav.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                stickyNav.classList.add('-translate-y-24', 'opacity-0', 'pointer-events-none');
                 stickyNav.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
               }
             }
@@ -2330,7 +2309,6 @@
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const docHeight = document.documentElement.scrollHeight;
 
-      // Khi cuộn gần cuối trang, ưu tiên làm nổi bật mục Hộp mừng cưới
       if (scrollY + viewportH >= docHeight - 80) {
         if (currentActiveNavId !== 'hop-mung-cuoi') {
           setActiveNavPill('hop-mung-cuoi');
@@ -2401,7 +2379,6 @@
         'col-span-1 sm:col-span-2 aspect-[3/4]',
       ];
 
-      // Observer riêng cho 5 ảnh Album: kích hoạt sớm ngay khi cuộn tới
       const albumRevealObserver =
         'IntersectionObserver' in window
           ? new IntersectionObserver(
@@ -2453,7 +2430,6 @@
         }
       }
 
-      // Hỗ trợ vuốt trái/phải & phím mũi tên trên Lightbox
       const lbModal = document.getElementById('lightboxModal');
       if (lbModal) {
         lbModal.addEventListener('click', (e) => {
@@ -2643,7 +2619,7 @@
     }
 
     /* =====================================================================
-       6. FORM XÁC NHẬN THAM DỰ (RSVP) & SỔ LỜI CHÚC (KHÔNG HIỆN TRẠNG THÁI)
+       6. FORM XÁC NHẬN THAM DỰ (RSVP) & SỔ LỜI CHÚC
        ===================================================================== */
     const INITIAL_WISHES = [
       {
@@ -2774,7 +2750,6 @@
           submittedAt: new Date().toLocaleString('vi-VN'),
         };
 
-        // Gửi dữ liệu về Google Sheets nếu bạn đã dán URL Google Apps Script vào WEDDING_CONFIG.googleScriptUrl
         if (WEDDING_CONFIG.googleScriptUrl) {
           try {
             await fetch(WEDDING_CONFIG.googleScriptUrl, {
@@ -2788,7 +2763,6 @@
           }
         }
 
-        // Lưu lời chúc vào Sổ Lời Chúc (không hiển thị trạng thái tham dự)
         if (wish) {
           wishesData.unshift({
             name,
@@ -2978,16 +2952,15 @@
         audioCtx.resume();
       }
 
-      // Hợp âm Canon in D êm dịu
       const sequence = [
-        [293.66, 369.99, 440.0, 587.33], // D
-        [220.0, 329.63, 440.0, 554.37],  // A
-        [246.94, 369.99, 493.88, 587.33],// Bm
-        [185.0, 277.18, 369.99, 440.0],  // F#m
-        [196.0, 293.66, 392.0, 493.88],  // G
-        [293.66, 369.99, 440.0, 587.33], // D
-        [196.0, 293.66, 392.0, 493.88],  // G
-        [220.0, 329.63, 440.0, 554.37],  // A
+        [293.66, 369.99, 440.0, 587.33],
+        [220.0, 329.63, 440.0, 554.37],
+        [246.94, 369.99, 493.88, 587.33],
+        [185.0, 277.18, 369.99, 440.0],
+        [196.0, 293.66, 392.0, 493.88],
+        [293.66, 369.99, 440.0, 587.33],
+        [196.0, 293.66, 392.0, 493.88],
+        [220.0, 329.63, 440.0, 554.37],
       ];
 
       let barIndex = 0;
