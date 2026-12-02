@@ -253,10 +253,10 @@
       <span class="absolute top-0 left-[82%] w-2.5 h-3.5 rounded-tl-full rounded-br-full bg-[#E899A8]/55 animate-petal-mid [animation-delay:5.2s]"></span>
     </div>
 
-    <!-- PHẦN TRÊN: LỜI MỜI & TÊN KHÁCH MỜI (FONT ĐỒNG BỘ TIÊU ĐỀ - DANCING SCRIPT) -->
-    <div id="envelopeTopText" class="relative z-10 w-full max-w-md text-center pt-4 sm:pt-0 transition-all duration-700 ease-luxury">
-      <p class="font-serif text-base sm:text-xl uppercase tracking-[0.2em] text-burgundy font-bold">
-        <span class="js-invite-prefix">Trân trọng kính mời</span>:
+    <!-- PHẦN TRÊN: NGƯỜI MỜI + LỜI MỜI & TÊN KHÁCH MỜI (FONT ĐỒNG BỘ TIÊU ĐỀ - DANCING SCRIPT) -->
+    <div id="envelopeTopText" class="relative z-10 w-full max-w-lg text-center pt-4 sm:pt-0 px-2 transition-all duration-700 ease-luxury">
+      <p class="font-serif text-base sm:text-xl uppercase tracking-[0.16em] text-burgundy font-bold leading-relaxed">
+        <span id="envelopeInviter" class="hidden"></span><span class="inline-block"><span class="js-invite-prefix">Trân trọng kính mời</span>:</span>
       </p>
       <div class="mt-2 inline-block max-w-full px-6 sm:px-10 pb-1 border-b border-burgundy/40">
         <p class="font-heading font-semibold text-4xl sm:text-5xl text-burgundy leading-[1.3] break-words js-guest-name">
@@ -1148,8 +1148,8 @@
                 name="name"
                 type="text"
                 required
-                placeholder=""
-                class="w-full rounded-xl bg-white border border-mint-border px-4 py-3 text-base text-forest-dark focus:outline-none focus:ring-2 focus:ring-forest/20 transition"
+                placeholder="Nhập tên của bạn..."
+                class="w-full rounded-xl bg-white border border-mint-border px-4 py-3 text-base text-forest-dark placeholder:text-forest-muted/70 focus:outline-none focus:ring-2 focus:ring-forest/20 transition"
               />
             </div>
 
@@ -1554,9 +1554,9 @@
   </div>
 
   <!-- =========================================================
-       TOAST THÔNG BÁO "ĐÃ SAO CHÉP"
+       TOAST THÔNG BÁO (HIỂN THỊ NỔI TRÊN CẢ TRANG PHONG BÌ ĐẦU TIÊN)
        ========================================================= -->
-  <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+  <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[95] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
     <div class="px-5 py-2.5 rounded-full bg-forest-dark text-white text-sm font-medium shadow-xl flex items-center gap-2 whitespace-nowrap">
       <span class="w-2 h-2 rounded-full bg-emerald-200"></span>
       <span id="toastText">Đã sao chép</span>
@@ -1564,15 +1564,15 @@
   </div>
 
   <!-- =========================================================
-       NÚT BẬT / TẮT NHẠC NỀN GÓC DƯỚI PHẢI (ICON NỐT NHẠC, HIỆU ỨNG TRONG SUỐT)
+       NÚT BẬT / TẮT NHẠC NỀN GÓC DƯỚI PHẢI (HIỆN SẴN TỪ TRANG PHONG BÌ ĐẦU TIÊN)
        ========================================================= -->
   <button
     id="musicToggleBtn"
     type="button"
     onclick="toggleMusic()"
-    aria-label="Bật hoặc tắt nhạc nền"
-    title="Bật / Tắt nhạc nền"
-    class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 w-12 h-12 sm:w-14 sm:h-14 p-3 rounded-full bg-white/45 backdrop-blur-md border border-white/65 ring-1 ring-forest/10 text-forest-dark shadow-[0_8px_28px_-8px_rgba(27,67,50,0.2)] flex items-center justify-center hover:bg-white/65 active:scale-95 transition-all duration-300"
+    aria-label="Tắt nhạc nền"
+    title="Nhạc nền sẽ phát khi mở phong bì (bấm để tắt)"
+    class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-[90] w-12 h-12 sm:w-14 sm:h-14 p-3 rounded-full bg-white/55 backdrop-blur-md border border-white/75 ring-1 ring-forest/15 text-forest-dark shadow-[0_8px_28px_-8px_rgba(27,67,50,0.22)] flex items-center justify-center hover:bg-white/75 active:scale-95 transition-all duration-300"
   >
     <span
       id="musicActiveRing"
@@ -1584,7 +1584,7 @@
       <circle cx="6.5" cy="18" r="2.5" fill="currentColor" stroke="none" />
       <circle cx="17.5" cy="16" r="2.5" fill="currentColor" stroke="none" />
     </svg>
-    <span id="musicMuteSlash" class="pointer-events-none absolute z-20 w-7 sm:w-8 h-[1.8px] bg-forest-dark/80 rotate-45 rounded-full transition-opacity duration-300"></span>
+    <span id="musicMuteSlash" class="pointer-events-none absolute z-20 w-7 sm:w-8 h-[1.8px] bg-forest-dark/80 rotate-45 rounded-full opacity-0 transition-opacity duration-300"></span>
   </button>
 
   <!-- Thẻ Audio nạp sẵn file nhạc nền MP3 của bạn -->
@@ -1592,7 +1592,8 @@
 
   <!-- =========================================================
        JAVASCRIPT THUẦN: NẠP ẢNH THÔNG MINH TỪ THƯ MỤC images/,
-       CÁ NHÂN HÓA, ĐẾM NGƯỢC, HIỆU ỨNG CUỘN, ALBUM 50 ẢNH, RSVP, QR, NHẠC
+       CÁ NHÂN HÓA (?nguoimoi=, ?loimoi=, ?khach=), ĐẾM NGƯỢC,
+       HIỆU ỨNG CUỘN, ALBUM 50 ẢNH, RSVP, QR, NHẠC
        ========================================================= -->
   <script>
     /* =====================================================================
@@ -1760,7 +1761,6 @@
         star: '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 2.5l2.1 6.7 6.9 2.8-6.9 2.8-2.1 6.7-2.1-6.7-6.9-2.8 6.9-2.8L12 2.5z"/></svg>',
       };
 
-      // Mật độ thưa nhẹ (8 icon rải đều theo chiều ngang)
       const items = [
         { type: 'leaf', left: 9, size: 15, dur: 22, delay: -3, drift: 24, opacity: 0.3, color: '#2D6A4F' },
         { type: 'snowflake', left: 22, size: 14, dur: 25, delay: -12, drift: -22, opacity: 0.34, color: '#74A58E' },
@@ -1795,6 +1795,7 @@
        0. BÌ THIỆP MỜI MỞ ĐẦU, HIỆU ỨNG MỞ PHONG BÌ 3D & TỰ ĐỘNG LƯỚT MƯỢT MÀ
        ===================================================================== */
     let isEnvelopeOpening = false;
+    let hasEnvelopeOpened = false;
     let isAutoScrolling = false;
     let autoScrollRafId = null;
     let autoScrollDelayTimer = null;
@@ -1883,6 +1884,7 @@
     function openWeddingEnvelope() {
       if (isEnvelopeOpening) return;
       isEnvelopeOpening = true;
+      hasEnvelopeOpened = true;
 
       const overlay = document.getElementById('envelopeOverlay');
       const trigger = document.getElementById('envelopeTrigger');
@@ -1898,8 +1900,12 @@
       if (!overlay) return;
 
       if (trigger) trigger.classList.remove('animate-envelope-float');
-      if (!isMusicPlaying) {
+
+      // Chỉ tự động phát nhạc khi khách mở phong bì và CHƯA bấm tắt nhạc
+      if (!isMusicPlaying && !isMusicMutedByUser) {
         startMusic().catch(() => {});
+      } else {
+        updateMusicUI();
       }
 
       if (seal) {
@@ -2004,15 +2010,19 @@
     }
 
     /* =====================================================================
-       2. CÁ NHÂN HÓA LỜI MỜI QUA URL PARAMETER (?khach= & ?loimoi=)
+       2. CÁ NHÂN HÓA NGƯỜI MỜI & KHÁCH MỜI QUA URL PARAMETER
+          (?nguoimoi= hoặc ?moi=, ?loimoi=, ?khach=)
+          - Không tự động điền sẵn vào ô nhập tên gửi lời chúc
        ===================================================================== */
     function initPersonalization() {
       const params = new URLSearchParams(window.location.search);
       const rawGuest = params.get('khach');
       const rawPrefix = params.get('loimoi');
+      const rawInviter = params.get('nguoimoi') || params.get('moi');
 
       const guestName = rawGuest && rawGuest.trim() ? rawGuest.trim() : 'Quý khách';
       const invitePrefix = rawPrefix && rawPrefix.trim() ? rawPrefix.trim() : 'Trân trọng kính mời';
+      const inviterName = rawInviter && rawInviter.trim() ? rawInviter.trim() : '';
 
       document.querySelectorAll('.js-guest-name').forEach((el) => {
         el.textContent = guestName;
@@ -2021,9 +2031,15 @@
         el.textContent = invitePrefix;
       });
 
-      const rsvpNameInput = document.getElementById('rsvpName');
-      if (rsvpNameInput && rawGuest && rawGuest.trim()) {
-        rsvpNameInput.value = rawGuest.trim();
+      const envelopeInviterEl = document.getElementById('envelopeInviter');
+      if (envelopeInviterEl) {
+        if (inviterName) {
+          envelopeInviterEl.textContent = `${inviterName} `;
+          envelopeInviterEl.classList.remove('hidden');
+        } else {
+          envelopeInviterEl.textContent = '';
+          envelopeInviterEl.classList.add('hidden');
+        }
       }
     }
 
@@ -2882,25 +2898,36 @@
     }
 
     /* =====================================================================
-       8. NHẠC NỀN (DÙNG FILE MP3 RIÊNG HOẶC GIAI ĐIỆU PIANO CƯỚI TÍCH HỢP SẴN)
+       8. NHẠC NỀN THÔNG MINH:
+          - Nút nhạc hiện sẵn ở trang phong bì (chưa phát nhạc)
+          - Mở phong bì & chưa ấn tắt -> Tự phát nhạc
+          - Khách rời trang / chuyển tab / ẩn trình duyệt -> Ngừng nhạc lập tức
        ===================================================================== */
     let isMusicPlaying = false;
+    let isMusicMutedByUser = false;
+    let pausedByBackground = false;
     let audioCtx = null;
     let synthLoopTimer = null;
 
-    function updateMusicUI(playing) {
+    function updateMusicUI() {
+      const btn = document.getElementById('musicToggleBtn');
       const icon = document.getElementById('musicDiscIcon');
       const ring = document.getElementById('musicActiveRing');
       const slash = document.getElementById('musicMuteSlash');
+
+      // Chỉ hiện gạch chéo khi khách đã tắt nhạc (hoặc nhạc đang dừng sau khi đã mở thiệp)
+      const showSlash = isMusicMutedByUser || (hasEnvelopeOpened && !isMusicPlaying);
+
       if (icon) {
-        if (playing) {
+        if (isMusicPlaying) {
           icon.classList.add('animate-sway-slow');
         } else {
           icon.classList.remove('animate-sway-slow');
         }
       }
+
       if (ring) {
-        if (playing) {
+        if (isMusicPlaying) {
           ring.classList.remove('opacity-0');
           ring.classList.add('opacity-100', 'animate-spin-slow');
         } else {
@@ -2908,8 +2935,21 @@
           ring.classList.remove('opacity-100', 'animate-spin-slow');
         }
       }
+
       if (slash) {
-        slash.style.opacity = playing ? '0' : '1';
+        slash.style.opacity = showSlash ? '1' : '0';
+      }
+
+      if (btn) {
+        if (!hasEnvelopeOpened) {
+          btn.setAttribute('aria-label', isMusicMutedByUser ? 'Bật sẵn nhạc nền' : 'Tắt nhạc nền');
+          btn.title = isMusicMutedByUser
+            ? 'Đã tắt nhạc nền (bấm để bật lại)'
+            : 'Nhạc sẽ phát khi mở phong bì (bấm để tắt)';
+        } else {
+          btn.setAttribute('aria-label', isMusicPlaying ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+          btn.title = isMusicPlaying ? 'Đang phát nhạc (bấm để tắt)' : 'Bật nhạc nền';
+        }
       }
     }
 
@@ -2930,6 +2970,8 @@
     }
 
     function startBuiltInMelody() {
+      if (document.hidden || document.visibilityState === 'hidden' || isMusicMutedByUser) return;
+
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
 
@@ -2937,8 +2979,10 @@
         audioCtx = new AudioContextClass();
       }
       if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+        audioCtx.resume().catch(() => {});
       }
+
+      stopBuiltInMelody(false);
 
       const sequence = [
         [293.66, 369.99, 440.0, 587.33],
@@ -2953,7 +2997,10 @@
 
       let barIndex = 0;
       const playBar = () => {
-        if (!isMusicPlaying || !audioCtx) return;
+        if (!isMusicPlaying || !audioCtx || document.hidden || document.visibilityState === 'hidden') {
+          pauseMusicForBackground();
+          return;
+        }
         const chord = sequence[barIndex % sequence.length];
         const now = audioCtx.currentTime;
         chord.forEach((freq, idx) => {
@@ -2966,17 +3013,23 @@
       synthLoopTimer = setInterval(playBar, 1800);
     }
 
-    function stopBuiltInMelody() {
+    function stopBuiltInMelody(shouldSuspend = true) {
       if (synthLoopTimer) {
         clearInterval(synthLoopTimer);
         synthLoopTimer = null;
       }
-      if (audioCtx && audioCtx.state === 'running') {
+      if (shouldSuspend && audioCtx && audioCtx.state === 'running') {
         audioCtx.suspend().catch(() => {});
       }
     }
 
-    async function startMusic() {
+    async function startMusic(isResumeFromBackground = false) {
+      // Tuyệt đối không phát nhạc khi đang ở nền hoặc khi khách đã bấm tắt
+      if (isMusicMutedByUser || document.hidden || document.visibilityState === 'hidden') {
+        updateMusicUI();
+        return;
+      }
+
       const audioEl = document.getElementById('bgAudio');
       if (WEDDING_CONFIG.musicUrl && audioEl) {
         if (!audioEl.getAttribute('src')) {
@@ -2984,35 +3037,114 @@
         }
         try {
           await audioEl.play();
+          // Kiểm tra lại đề phòng khách vừa rời trang trong lúc file đang nạp
+          if (document.hidden || document.visibilityState === 'hidden' || isMusicMutedByUser) {
+            audioEl.pause();
+            isMusicPlaying = false;
+            updateMusicUI();
+            return;
+          }
           isMusicPlaying = true;
-          updateMusicUI(true);
+          pausedByBackground = false;
+          updateMusicUI();
           return;
         } catch (err) {
-          // Nếu file MP3 lỗi hoặc không tồn tại, chuyển sang giai điệu piano tích hợp
+          // Nếu trình duyệt chặn tự phát khi quay lại tab thì dừng gọn, chờ khách chạm nút
+          if (isResumeFromBackground && err && err.name === 'NotAllowedError') {
+            isMusicPlaying = false;
+            updateMusicUI();
+            return;
+          }
         }
       }
 
+      if (document.hidden || document.visibilityState === 'hidden' || isMusicMutedByUser) {
+        isMusicPlaying = false;
+        updateMusicUI();
+        return;
+      }
+
       isMusicPlaying = true;
-      updateMusicUI(true);
+      pausedByBackground = false;
+      updateMusicUI();
       startBuiltInMelody();
     }
 
-    function stopMusic() {
+    function stopMusic(mutedByUser = true) {
       const audioEl = document.getElementById('bgAudio');
       if (audioEl) {
         audioEl.pause();
       }
       isMusicPlaying = false;
-      stopBuiltInMelody();
-      updateMusicUI(false);
+      pausedByBackground = false;
+      if (mutedByUser) {
+        isMusicMutedByUser = true;
+      }
+      stopBuiltInMelody(true);
+      updateMusicUI();
+    }
+
+    function pauseMusicForBackground() {
+      if (isMusicPlaying) {
+        pausedByBackground = true;
+      }
+      const audioEl = document.getElementById('bgAudio');
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+      }
+      isMusicPlaying = false;
+      stopBuiltInMelody(true);
+      updateMusicUI();
     }
 
     function toggleMusic() {
-      if (isMusicPlaying) {
-        stopMusic();
-      } else {
-        startMusic().catch(() => {});
+      // Khi khách vẫn đang ở màn hình phong bì (chưa mở thiệp): chỉ bật/tắt trạng thái sẵn sàng, chưa phát nhạc
+      if (!hasEnvelopeOpened) {
+        isMusicMutedByUser = !isMusicMutedByUser;
+        updateMusicUI();
+        showToast(isMusicMutedByUser ? 'Đã tắt nhạc nền' : 'Nhạc sẽ phát khi mở thiệp');
+        return;
       }
+
+      // Khi đã mở thiệp: bật hoặc tắt nhạc ngay lập tức
+      if (isMusicPlaying) {
+        stopMusic(true);
+      } else {
+        isMusicMutedByUser = false;
+        startMusic(false).catch(() => {});
+      }
+    }
+
+    function initMusicLifecycleGuard() {
+      // Ngừng nhạc lập tức khi chuyển tab, ẩn trình duyệt, khóa màn hình hoặc rời trang
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden || document.visibilityState !== 'visible') {
+          pauseMusicForBackground();
+        } else if (pausedByBackground && hasEnvelopeOpened && !isMusicMutedByUser) {
+          startMusic(true).catch(() => {});
+        }
+      });
+
+      window.addEventListener('pagehide', pauseMusicForBackground);
+      window.addEventListener('beforeunload', pauseMusicForBackground);
+      document.addEventListener('freeze', pauseMusicForBackground);
+
+      // Khi chuyển sang cửa sổ / ứng dụng khác trên máy tính hoặc điện thoại
+      window.addEventListener('blur', () => {
+        setTimeout(() => {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          const isFormControl = activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA';
+          if (!document.hasFocus() && !isFormControl) {
+            pauseMusicForBackground();
+          }
+        }, 120);
+      });
+
+      window.addEventListener('focus', () => {
+        if (!document.hidden && pausedByBackground && hasEnvelopeOpened && !isMusicMutedByUser) {
+          startMusic(true).catch(() => {});
+        }
+      });
     }
 
     /* =====================================================================
@@ -3028,7 +3160,8 @@
       initAlbumAndLightbox();
       initRSVP();
       initGiftModal();
-      updateMusicUI(false);
+      initMusicLifecycleGuard();
+      updateMusicUI();
     });
   </script>
 </body>
