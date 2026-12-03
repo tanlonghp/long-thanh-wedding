@@ -1105,7 +1105,7 @@
     </section>
 
     <!-- =========================================================
-         PHẦN 6: XÁC NHẬN THAM DỰ (RSVP) & SỔ LỜI CHÚC
+         PHẦN 6: XÁC NHẬN THAM DỰ (RSVP) & SỔ LỜI CHÚC ĐỒNG BỘ GOOGLE SHEETS
          ========================================================= -->
     <section id="rsvp" class="scroll-mt-24 py-12 sm:py-20 px-4 sm:px-6 overflow-hidden">
       <div class="max-w-3xl mx-auto">
@@ -1202,7 +1202,7 @@
             <div class="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-mint-border/80">
               <h3 class="font-serif text-xl sm:text-2xl font-semibold text-burgundy">Sổ Lời Chúc</h3>
               <span id="wishCountBadge" class="text-xs sm:text-sm text-forest-muted font-medium">
-                2 lời chúc
+                0 lời chúc
               </span>
             </div>
             <div id="wishesList" class="divide-y divide-mint-border/70 max-h-[360px] overflow-y-auto pr-1"></div>
@@ -1593,7 +1593,7 @@
   <!-- =========================================================
        JAVASCRIPT THUẦN: NẠP ẢNH THÔNG MINH TỪ THƯ MỤC images/,
        CÁ NHÂN HÓA (?nguoimoi=, ?loimoi=, ?khach=), ĐẾM NGƯỢC,
-       HIỆU ỨNG CUỘN, ALBUM 50 ẢNH, RSVP, QR, NHẠC
+       HIỆU ỨNG CUỘN, ALBUM 50 ẢNH, RSVP & ĐỒNG BỘ GOOGLE SHEETS, QR, NHẠC
        ========================================================= -->
   <script>
     /* =====================================================================
@@ -1667,7 +1667,7 @@
       // Đường dẫn nhạc nền MP3 của bạn (đã điền sẵn)
       musicUrl: 'music/nhac-cuoi.mp3',
 
-      // Đường dẫn Google Apps Script Web App để lưu RSVP & Lời chúc vào Google Sheets
+      // Dán đường dẫn Google Apps Script Web App (kết thúc bằng /exec) vào đây để đồng bộ 2 chiều với Google Sheets
       googleScriptUrl: '',
     };
 
@@ -2623,7 +2623,7 @@
     }
 
     /* =====================================================================
-       6. FORM XÁC NHẬN THAM DỰ (RSVP) & SỔ LỜI CHÚC
+       6. FORM XÁC NHẬN THAM DỰ (RSVP) & SỔ LỜI CHÚC ĐỒNG BỘ 2 CHIỀU GOOGLE SHEETS
        ===================================================================== */
     const INITIAL_WISHES = [
       {
@@ -2638,6 +2638,8 @@
       },
     ];
 
+    const LOCAL_WISHES_KEY = 'wedding_wishes_long_thanh';
+    const SHEET_CACHE_KEY = 'wedding_wishes_sheet_cache_long_thanh';
     let wishesData = [];
 
     function escapeHtml(str) {
@@ -2649,12 +2651,33 @@
         .replace(/'/g, '&#39;');
     }
 
+    function formatNowVN() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(now.getHours())}:${pad(now.getMinutes())} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+    }
+
+    function renderWishesLoading() {
+      const listEl = document.getElementById('wishesList');
+      const badgeEl = document.getElementById('wishCountBadge');
+      if (badgeEl) badgeEl.textContent = 'Đang tải...';
+      if (listEl) {
+        listEl.innerHTML = '<p class="py-6 text-center text-sm italic text-forest-muted">Đang tải lời chúc mới nhất...</p>';
+      }
+    }
+
     function renderWishes() {
       const listEl = document.getElementById('wishesList');
       const badgeEl = document.getElementById('wishCountBadge');
       if (!listEl) return;
 
       if (badgeEl) badgeEl.textContent = `${wishesData.length} lời chúc`;
+
+      if (!wishesData.length) {
+        listEl.innerHTML =
+          '<p class="py-6 text-center text-sm sm:text-base italic text-forest-muted">Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc đến Tấn Long &amp; Thúy Thanh nhé!</p>';
+        return;
+      }
 
       listEl.innerHTML = wishesData
         .map(
@@ -2669,6 +2692,86 @@
         `
         )
         .join('');
+    }
+
+    async function fetchWishesFromGoogleSheets(showLoader = false) {
+      const scriptUrl = (WEDDING_CONFIG.googleScriptUrl || '').trim();
+      if (!scriptUrl) return false;
+
+      if (showLoader) renderWishesLoading();
+
+      try {
+        const separator = scriptUrl.includes('?') ? '&' : '?';
+        const response = await fetch(`${scriptUrl}${separator}t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store',
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        const remoteList = Array.isArray(data) ? data : Array.isArray(data && data.wishes) ? data.wishes : null;
+
+        if (!remoteList) throw new Error('Dữ liệu Google Sheets không hợp lệ');
+
+        wishesData = remoteList
+          .filter((item) => item && item.name && item.wish)
+          .map((item) => ({
+            name: String(item.name).trim(),
+            wish: String(item.wish).trim(),
+            time: String(item.time || '').trim(),
+          }));
+
+        try {
+          localStorage.setItem(SHEET_CACHE_KEY, JSON.stringify(wishesData));
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt chặn localStorage
+        }
+
+        renderWishes();
+        return true;
+      } catch (err) {
+        console.warn('Không thể tải danh sách lời chúc từ Google Sheets:', err);
+        try {
+          const cached = localStorage.getItem(SHEET_CACHE_KEY);
+          wishesData = cached ? JSON.parse(cached) : [];
+        } catch (e) {
+          wishesData = [];
+        }
+        renderWishes();
+        return false;
+      }
+    }
+
+    async function postRSVPToGoogleSheets(scriptUrl, payload) {
+      try {
+        const res = await fetch(scriptUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          try {
+            return await res.json();
+          } catch (e) {
+            return { status: 'ok' };
+          }
+        }
+      } catch (err) {
+        // Dự phòng cho trình duyệt cũ chặn CORS redirect của Apps Script
+        try {
+          await fetch(scriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+          return { status: 'ok' };
+        } catch (fallbackErr) {
+          console.warn('Không thể gửi dữ liệu tới Google Sheets:', fallbackErr);
+          return null;
+        }
+      }
+      return null;
     }
 
     function openThankYouModal(message) {
@@ -2706,13 +2809,21 @@
     }
 
     function initRSVP() {
-      try {
-        const saved = localStorage.getItem('wedding_wishes_long_thanh');
-        wishesData = saved ? JSON.parse(saved) : [...INITIAL_WISHES];
-      } catch (e) {
-        wishesData = [...INITIAL_WISHES];
+      const scriptUrl = (WEDDING_CONFIG.googleScriptUrl || '').trim();
+
+      if (scriptUrl) {
+        // Đã kết nối Google Sheets -> tải toàn bộ lời chúc thật từ Sheet
+        fetchWishesFromGoogleSheets(true);
+      } else {
+        // Chế độ xem thử cục bộ khi chưa gắn link Google Sheets
+        try {
+          const saved = localStorage.getItem(LOCAL_WISHES_KEY);
+          wishesData = saved ? JSON.parse(saved) : [...INITIAL_WISHES];
+        } catch (e) {
+          wishesData = [...INITIAL_WISHES];
+        }
+        renderWishes();
       }
-      renderWishes();
 
       const tyModal = document.getElementById('thankYouModal');
       if (tyModal) {
@@ -2747,23 +2858,21 @@
           submitBtn.innerHTML = '<span>Đang gửi...</span>';
         }
 
+        const nowLabel = formatNowVN();
         const payload = {
           name,
           attendance,
           wish,
-          submittedAt: new Date().toLocaleString('vi-VN'),
+          submittedAt: nowLabel,
         };
 
-        if (WEDDING_CONFIG.googleScriptUrl) {
-          try {
-            await fetch(WEDDING_CONFIG.googleScriptUrl, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-            });
-          } catch (err) {
-            console.warn('Không thể gửi dữ liệu tới Google Sheets:', err);
+        let savedTime = nowLabel;
+        const activeScriptUrl = (WEDDING_CONFIG.googleScriptUrl || '').trim();
+
+        if (activeScriptUrl) {
+          const result = await postRSVPToGoogleSheets(activeScriptUrl, payload);
+          if (result && result.time) {
+            savedTime = result.time;
           }
         }
 
@@ -2771,14 +2880,21 @@
           wishesData.unshift({
             name,
             wish,
-            time: 'Vừa xong',
+            time: savedTime,
           });
           try {
-            localStorage.setItem('wedding_wishes_long_thanh', JSON.stringify(wishesData));
+            localStorage.setItem(activeScriptUrl ? SHEET_CACHE_KEY : LOCAL_WISHES_KEY, JSON.stringify(wishesData));
           } catch (err) {
             // Bỏ qua nếu trình duyệt chặn localStorage
           }
           renderWishes();
+        }
+
+        // Đồng bộ lại danh sách mới nhất từ Google Sheets sau khi gửi thành công
+        if (activeScriptUrl) {
+          setTimeout(() => {
+            fetchWishesFromGoogleSheets(false);
+          }, 1500);
         }
 
         if (wishInput) wishInput.value = '';
